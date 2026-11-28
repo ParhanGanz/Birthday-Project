@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f172a">
+    <title>Admin Dashboard - Ucapan Ulang Tahun</title>
+
+    <!-- Terapkan tema tersimpan sebelum halaman dilukis -->
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem('tema_halaman') === 'terang') {
+                    document.documentElement.classList.add('terang');
+                }
+            } catch (e) { }
+        })();
+    </script>
+
+    <!-- Font Awesome untuk ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Caveat:wght@500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Tema, komponen, dan animasi -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- CDN Supabase Client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+
+    <main class="halaman rata-atas">
+        <!-- Efek Cahaya Latar Belakang -->
+        <div class="cahaya cahaya-atas"></div>
+        <div class="cahaya cahaya-bawah"></div>
+
+        <!-- 1. Form Login (Muncul saat belum login) -->
+        <div id="loginSection" class="wadah-lebar" style="display:flex;justify-content:center;">
+            <section class="kartu kartu-sempit">
+
+                <!-- Tombol Ganti Mode Terang / Gelap -->
+                <button id="btnTema" type="button" class="btn-tema" aria-pressed="false"
+                    aria-label="Ganti mode terang atau gelap" title="Mode terang / gelap">
+                    <i class="fa-solid fa-sun" aria-hidden="true"></i>
+                    <i class="fa-solid fa-moon" aria-hidden="true"></i>
+                </button>
+
+                <header class="kepala-kartu">
+                    <div class="lencana-ikon">
+                        <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                    </div>
+                    <h1 class="judul-halaman">Login Admin</h1>
+                    <p class="subjudul">Masuk untuk melihat dan mengelola ucapan yang masuk.</p>
+                </header>
+
+                <form id="formLogin" class="form-ucapan">
+                    <div>
+                        <label class="label-bidang" for="emailAdmin">
+                            <i class="fa-regular fa-envelope" aria-hidden="true"></i> Email
+                        </label>
+                        <input type="email" id="emailAdmin" class="bidang" required autocomplete="email"
+                            placeholder="admin@email.com">
+                    </div>
+
+                    <div>
+                        <label class="label-bidang" for="passwordAdmin">
+                            <i class="fa-solid fa-key" aria-hidden="true"></i> Password
+                        </label>
+                        <input type="password" id="passwordAdmin" class="bidang" required
+                            autocomplete="current-password" placeholder="••••••••">
+                    </div>
+
+                    <button type="submit" id="btnLogin" class="tombol tombol-utama btn-interaktif btn-bounce btn-pulse">
+                        <span>Masuk Dashboard</span>
+                        <i class="fa-solid fa-arrow-right-to-bracket" aria-hidden="true"></i>
+                    </button>
+                </form>
+            </section>
+        </div>
+
+        <!-- 2. Dashboard Konten (Tersembunyi sampai berhasil login) -->
+        <div id="dashboardSection" class="wadah-lebar hidden">
+
+            <!-- Header Dashboard -->
+            <section class="kartu kartu-lebar">
+                <button id="btnTemaDash" type="button" class="btn-tema" aria-pressed="false"
+                    aria-label="Ganti mode terang atau gelap" title="Mode terang / gelap">
+                    <i class="fa-solid fa-sun" aria-hidden="true"></i>
+                    <i class="fa-solid fa-moon" aria-hidden="true"></i>
+                </button>
+
+                <div class="kepala-dash">
+                    <div>
+                        <h2 class="judul-dash">
+                            <i class="fa-solid fa-clipboard-list" aria-hidden="true"></i> Daftar Ucapan Masuk
+                        </h2>
+                        <p class="sub-dash">Kelola dan lihat semua doa yang dikirim teman-temanmu.</p>
+                    </div>
+
+                    <button id="btnLogout" type="button"
+                        class="tombol tombol-bahaya tombol-logout btn-interaktif">
+                        <span>Logout</span>
+                        <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
+                    </button>
+                </div>
+
+                <!-- Kotak Pencarian -->
+                <div class="baris-cari">
+                    <div class="wadah-cari">
+                        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                        <input type="text" id="inputCari" class="bidang" autocomplete="off"
+                            placeholder="Cari nama atau isi ucapan...">
+                    </div>
+                    <p id="infoJumlah" class="info-jumlah"></p>
+                </div>
+
+                <!-- Filter Status -->
+                <div id="filterStatus" class="filter-status" role="group" aria-label="Filter status ucapan">
+                    <button type="button" class="filter-chip aktif" data-filter="semua" aria-pressed="true">
+                        <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+                        Semua
+                        <span id="jumlahSemua" class="chip-jumlah">0</span>
+                    </button>
+                    <button type="button" class="filter-chip" data-filter="belum" aria-pressed="false">
+                        <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                        Belum Dibaca
+                        <span id="jumlahBelum" class="chip-jumlah">0</span>
+                    </button>
+                    <button type="button" class="filter-chip" data-filter="sudah" aria-pressed="false">
+                        <i class="fa-solid fa-envelope-open" aria-hidden="true"></i>
+                        Sudah Dibaca
+                        <span id="jumlahSudah" class="chip-jumlah">0</span>
+                    </button>
+                </div>
+
+                <!-- Tabel Daftar Ucapan -->
+                <div class="wadah-tabel">
+                    <table class="tabel-ucapan">
+                        <thead>
+                            <tr>
+                                <th>Waktu</th>
+                                <th>Nama Pengirim</th>
+                                <th>Isi Ucapan / Doa</th>
+                                <th class="ke-tengah">Status</th>
+                                <th class="ke-tengah">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelUcapanBody">
+                            <tr class="baris-info">
+                                <td colspan="5">Memuat data...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+        <!-- Modal Detail untuk Screenshot Story -->
+    <div id="modalDetail" class="modal" role="dialog" aria-modal="true" aria-labelledby="detailJudul">
+        <div class="modal-panel">
+            <div class="kartu-detail">
+
+                <!-- Dekorasi latar -->
+                <div class="detail-dekor" aria-hidden="true">
+                    <!-- Balon -->
+                    <span class="balon balon-1"></span>
+                    <span class="balon balon-2"></span>
+                    <span class="balon balon-3"></span>
+
+                    <!-- Konfeti -->
+                    <span class="konfeti" style="--x:6%;  --d:0s;   --t:9s;  --r:20deg;  --c:#fda4af"></span>
+                    <span class="konfeti" style="--x:14%; --d:2.1s; --t:11s; --r:-35deg; --c:#fcd34d"></span>
+                    <span class="konfeti" style="--x:22%; --d:4.3s; --t:8.5s;--r:60deg;  --c:#ffffff"></span>
+                    <span class="konfeti" style="--x:30%; --d:1.2s; --t:10s; --r:10deg;  --c:#7dd3fc"></span>
+                    <span class="konfeti" style="--x:38%; --d:5.5s; --t:12s; --r:-20deg; --c:#fb7185"></span>
+                    <span class="konfeti" style="--x:46%; --d:0.6s; --t:9.5s;--r:45deg;  --c:#fde047"></span>
+                    <span class="konfeti" style="--x:54%; --d:3.4s; --t:10.5s;--r:-50deg;--c:#e0f2fe"></span>
+                    <span class="konfeti" style="--x:62%; --d:6.2s; --t:8.8s;--r:15deg;  --c:#38bdf8"></span>
+                    <span class="konfeti" style="--x:70%; --d:1.8s; --t:11.5s;--r:70deg; --c:#fbbf24"></span>
+                    <span class="konfeti" style="--x:78%; --d:4.8s; --t:9s;  --r:-10deg; --c:#f9a8d4"></span>
+                    <span class="konfeti" style="--x:86%; --d:2.9s; --t:10s; --r:30deg;  --c:#fde68a"></span>
+                    <span class="konfeti" style="--x:93%; --d:7s;   --t:12s; --r:-60deg; --c:#67e8f9"></span>
+
+                    <i class="fa-solid fa-star kilau" style="--x:10%; --y:12%; --s:.7rem;  --d:0s"></i>
+                    <i class="fa-solid fa-star kilau" style="--x:86%; --y:10%; --s:.55rem; --d:.9s"></i>
+                    <i class="fa-solid fa-heart kilau" style="--x:8%;  --y:34%; --s:.6rem;  --d:1.6s"></i>
+                    <i class="fa-solid fa-star kilau" style="--x:92%; --y:31%; --s:.75rem; --d:2.3s"></i>
+                    <i class="fa-solid fa-heart kilau" style="--x:88%; --y:46%; --s:.55rem; --d:.4s"></i>
+                    <i class="fa-solid fa-star kilau" style="--x:12%; --y:47%; --s:.5rem;  --d:1.2s"></i>
+                </div>
+
+                <!-- Bagian atas: suasana pesta -->
+                <header class="detail-hero">
+                    <span class="detail-lencana">
+                        <i class="fa-solid fa-cake-candles" aria-hidden="true"></i> A Little Birthday Note
+                    </span>
+
+                    <h2 id="detailJudul" class="judul-detail">Happy Birthday!</h2>
+
+                    <p class="detail-untuk">Sebuah doa kecil, dibuat dengan sepenuh hati</p>
+
+                    <span class="detail-garis" aria-hidden="true"></span>
+                </header>
+
+                <!-- Kertas surat -->
+                <article class="surat">
+                    <span class="surat-tape" aria-hidden="true"></span>
+
+                    <div class="surat-isi">
+                        <!-- Isi pesan -->
+                        <div class="detail-kotak">
+                            <p id="detailPesan" class="detail-pesan">Isi ucapan akan muncul di sini...</p>
+                        </div>
+
+                        <div class="surat-kaki">
+                            <div class="surat-ttd">
+                                <span class="surat-dengan">Dengan hangat,</span>
+                                <p id="detailNama" class="detail-nama">— Nama Pengirim</p>
+                            </div>
+                            <p id="detailWaktu" class="detail-waktu">Waktu pengiriman</p>
+                        </div>
+                    </div>
+
+                    <span class="surat-cap" aria-hidden="true">
+                        <i class="fa-solid fa-heart"></i>
+                    </span>
+                </article>
+            </div>
+        </div>
+
+        <!-- Tombol close di luar kartu, supaya tidak ikut terfoto saat screenshot -->
+        <button id="btnCloseModal" type="button" class="tutup-modal" aria-label="Tutup detail">✕</button>
+    </div>
+
+    <!-- Modal Konfirmasi Hapus -->
+    <div id="modalHapus" class="modal" role="dialog" aria-modal="true" aria-labelledby="hapusJudul"
+        aria-describedby="hapusTeks">
+        <div class="modal-panel modal-panel-konfirmasi">
+            <div class="modal-kartu modal-konfirmasi">
+
+                <div class="modal-ikon modal-ikon-bahaya" aria-hidden="true">
+                    <i class="fa-solid fa-trash-can"></i>
+                </div>
+
+                <h3 id="hapusJudul" class="judul-modal">Hapus Ucapan?</h3>
+                <p id="hapusTeks" class="teks-modal">
+                    Ucapan ini akan dihapus permanen dan tidak bisa dikembalikan.
+                </p>
+
+                <p id="hapusGalat" class="pesan-galat-modal" role="alert" hidden></p>
+
+                <div class="aksi-modal">
+                    <button id="btnBatalHapus" type="button" class="tombol tombol-lembut btn-interaktif">
+                        <span>Batal</span>
+                    </button>
+                    <button id="btnKonfirmasiHapus" type="button"
+                        class="tombol tombol-hapus btn-interaktif">
+                        <span>Ya, Hapus</span>
+                        <i class="fa-solid fa-trash-can" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- File Konfigurasi & Logika JS Admin -->
+    <script src="js/config.js"></script>
+    <script src="js/tema.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+
+</html>

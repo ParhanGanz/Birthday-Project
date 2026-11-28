@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f172a">
+    <title>Kirim Ucapan Ulang Tahun</title>
+
+    <!-- Terapkan tema tersimpan sebelum halaman dilukis (mencegah kedip) -->
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem('tema_halaman') === 'terang') {
+                    document.documentElement.classList.add('terang');
+                }
+            } catch (e) { }
+        })();
+    </script>
+
+    <!-- Font Awesome untuk ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Tema, komponen, dan animasi -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- CDN Supabase Client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- CDN Canvas Confetti untuk efek pesta -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+
+<body>
+
+    <main class="halaman">
+        <!-- Efek Cahaya Latar Belakang -->
+        <div class="cahaya cahaya-atas"></div>
+        <div class="cahaya cahaya-bawah"></div>
+
+        <!-- Container Utama -->
+        <section class="kartu">
+
+            <!-- Tombol Ganti Mode Terang / Gelap -->
+            <button id="btnTema" type="button" class="btn-tema" aria-pressed="false"
+                aria-label="Ganti mode terang atau gelap" title="Mode terang / gelap">
+                <i class="fa-solid fa-sun" aria-hidden="true"></i>
+                <i class="fa-solid fa-moon" aria-hidden="true"></i>
+            </button>
+
+            <!-- Pemutar Musik & Tombol On/Off -->
+            <div class="wadah-musik">
+                <audio id="bgMusic" src="audio/birthday.mp3" loop></audio>
+                <button id="btnMusic" type="button" class="tombol tombol-musik btn-interaktif"
+                    aria-pressed="true" aria-label="Matikan musik" title="Matikan musik">
+                    <i id="musicIcon" class="fa-solid fa-music" aria-hidden="true"></i>
+                    <span id="musicText" class="teks-musik">Musik: Nyala</span>
+                </button>
+            </div>
+
+            <!-- Header & Judul -->
+            <header class="kepala-kartu">
+                <div class="lencana-ikon">
+                    <i class="fa-solid fa-cake-candles" aria-hidden="true"></i>
+                </div>
+                <h1 id="typingTitle" class="judul-halaman"></h1>
+                <p class="subjudul">Tuliskan nama dan doa terbaikmu di sini untuk merayakan ulang tahun Parhan yang ke-18.</p>
+            </header>
+
+            <!-- Form Input Ucapan -->
+            <form id="formUcapan" class="form-ucapan">
+                <div>
+                    <label class="label-bidang" for="nama">
+                        <i class="fa-regular fa-user" aria-hidden="true"></i> Nama Panggilan / Lengkap
+                    </label>
+                    <input type="text" id="nama" name="nama" class="bidang" required maxlength="60"
+                        autocomplete="name" placeholder="Contoh: Parhan">
+                </div>
+
+                <div>
+                    <label class="label-bidang" for="pesan">
+                        <i class="fa-regular fa-comment-dots" aria-hidden="true"></i> Ucapan / Doa
+                    </label>
+                    <textarea id="pesan" name="pesan" rows="4" class="bidang" required maxlength="600"
+                        placeholder="Contoh: HBD bro, sukses terus dan sehat selalu!"></textarea>
+                </div>
+
+                <button type="submit" id="btnKirim" class="tombol tombol-utama btn-interaktif btn-bounce btn-pulse">
+                    <span>Kirim Ucapan</span>
+                    <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                </button>
+            </form>
+        </section>
+    </main>
+
+    <!-- Modal (Popup) Terima Kasih -->
+    <div id="modalTerimaKasih" class="modal" role="dialog" aria-modal="true" aria-labelledby="judulModal">
+        <div class="modal-panel">
+            <div class="modal-kartu">
+                <div class="modal-ikon">
+                    <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                </div>
+                <h3 id="judulModal" class="judul-modal">Terima Kasih!</h3>
+                <p id="modalPesan" class="teks-modal">Doa dan ucapanmu sudah berhasil tersimpan.</p>
+
+                <a href="review.html" id="btnLihatUcapan" class="tombol tombol-utama btn-interaktif">
+                    <span>Lihat Ucapan Saya</span>
+                    <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- File Konfigurasi & Logika JS -->
+    <script src="js/config.js"></script>
+    <script src="js/musik.js"></script>
+    <script src="js/tema.js"></script>
+    <script src="js/user.js"></script>
+    <script src="js/click-effect.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f172a">
+    <title>Review Ucapan Anda</title>
+
+    <!-- Terapkan tema tersimpan sebelum halaman dilukis -->
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem('tema_halaman') === 'terang') {
+                    document.documentElement.classList.add('terang');
+                }
+            } catch (e) { }
+        })();
+    </script>
+
+    <!-- Font Awesome untuk ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Tema, komponen, dan animasi -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <main class="halaman">
+        <!-- Efek Cahaya Latar Belakang -->
+        <div class="cahaya cahaya-atas"></div>
+        <div class="cahaya cahaya-bawah"></div>
+
+        <!-- Container Utama -->
+        <section class="kartu">
+
+            <!-- Tombol Ganti Mode Terang / Gelap -->
+            <button id="btnTema" type="button" class="btn-tema" aria-pressed="false"
+                aria-label="Ganti mode terang atau gelap" title="Mode terang / gelap">
+                <i class="fa-solid fa-sun" aria-hidden="true"></i>
+                <i class="fa-solid fa-moon" aria-hidden="true"></i>
+            </button>
+
+            <!-- Pemutar Musik & Tombol On/Off -->
+            <div class="wadah-musik">
+                <audio id="bgMusic" src="audio/birthday.mp3" loop></audio>
+                <button id="btnMusic" type="button" class="tombol tombol-musik btn-interaktif"
+                    aria-pressed="true" aria-label="Matikan musik" title="Matikan musik">
+                    <i id="musicIcon" class="fa-solid fa-music" aria-hidden="true"></i>
+                    <span id="musicText" class="teks-musik">Musik: Nyala</span>
+                </button>
+            </div>
+
+            <!-- Header & Judul -->
+            <header class="kepala-kartu">
+                <div class="lencana-ikon">
+                    <i class="fa-solid fa-envelope-open-text" aria-hidden="true"></i>
+                </div>
+                <h1 class="judul-halaman">Ucapan Kamu</h1>
+                <p class="subjudul">Sentuh atau klik kartu di bawah untuk membalik kartu.</p>
+            </header>
+
+            <!-- KARTU 3D FLIP -->
+            <div id="flipCard" class="flip" role="button" tabindex="0" aria-pressed="false" aria-label="Balik kartu ucapan">
+                <div id="cardTilt" class="flip-tilt">
+                <div id="cardInner" class="flip-dalam">
+
+                    <!-- SISI DEPAN (Nama & Pesan) -->
+                    <div class="flip-sisi flip-depan">
+                        <div>
+                            <p class="label-kecil">Dari Pengirim:</p>
+                            <p id="reviewNama" class="nama-review">-</p>
+                        </div>
+                        <div>
+                            <p class="label-kecil">Doa / Ucapan:</p>
+                            <p id="reviewPesan" class="pesan-review">-</p>
+                        </div>
+                        <p class="petunjuk-balik">Ketuk untuk membalik 🔄</p>
+                    </div>
+
+                    <!-- SISI BELAKANG (Stiker & Dekorasi Kue) -->
+                    <div class="flip-sisi flip-belakang">
+                        <div class="balik-dekor" aria-hidden="true">
+                            <span class="balik-pendar"></span>
+                            <i class="fa-solid fa-star balik-bintang b-1"></i>
+                            <i class="fa-solid fa-star balik-bintang b-2"></i>
+                            <i class="fa-solid fa-heart balik-bintang b-3"></i>
+                            <i class="fa-solid fa-star balik-bintang b-4"></i>
+                            <i class="fa-solid fa-heart balik-bintang b-5"></i>
+                        </div>
+
+                        <span class="lencana-balik">
+                            <i class="fa-solid fa-check" aria-hidden="true"></i>
+                            Ucapan Terkirim
+                        </span>
+
+                        <div class="balik-kue">
+                            <span class="balik-halo" aria-hidden="true"></span>
+                            <span class="emoji-besar">🎂</span>
+                        </div>
+
+                        <h2 class="judul-balik">Terima Kasih!</h2>
+                        <p class="teks-balik">Doa tulusmu sangat berarti untuk perayaan ulang tahun Parhan ke 18 tahun ini.
+                            ✨</p>
+
+                        <p class="nama-balik">Dengan hangat,<strong id="balikNama">Parhan</strong></p>
+                        <span class="balik-garis" aria-hidden="true"></span>
+
+                        <p class="petunjuk-balik">
+                            Ketuk lagi untuk kembali
+                            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+                        </p>
+                    </div>
+                </div>
+                </div>
+            </div>
+
+            <!-- Tombol Aksi -->
+            <a href="form.html" class="tombol tombol-lembut btn-interaktif">
+                <span>Kirim Ucapan Lain</span>
+                <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
+            </a>
+        </section>
+    </main>
+
+    <!-- File Logika JS Review -->
+    <script src="js/musik.js"></script>
+    <script src="js/tema.js"></script>
+    <script src="js/review.js"></script>
+    <script src="js/click-effect.js"></script>
+</body>
+
+</html>
