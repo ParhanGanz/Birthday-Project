@@ -1,5 +1,5 @@
 // ----------------------------------------------------
-// PEMUTAR MUSIK LATAR (dipakai form.html & review.html)
+// PEMUTAR MUSIK LATAR (dipakai index.html & review.html)
 // Browser modern memblokir autoplay bersuara sebelum pengguna
 // berinteraksi dengan halaman. Jadi musik dicoba diputar
 // langsung saat halaman dibuka, lalu dicoba lagi pada
@@ -108,7 +108,7 @@
     }
 
     // ----------------------------------------------------
-    // LANJUTKAN DARI HALAMAN SEBELUMNYA (form.html <-> review.html)
+    // LANJUTKAN DARI HALAMAN SEBELUMNYA (index.html <-> review.html)
     // ----------------------------------------------------
     let posisiTersimpan = 0;
     let musikDimatikan = false;

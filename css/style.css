@@ -1,10 +1,10 @@
 /* ============================================================
    BIRTHDAY WEB — TEMA, KOMPONEN, ANIMASI
-   Satu sumber tampilan untuk form.html, review.html, admin.html
+       Satu sumber tampilan untuk index.html, review.html, admin.html
    ============================================================ */
 
 /* ------------------------------------------------------------
-   1. VARIABEL TEMA (GELAP = BAWAAN / SEPERTI form.html)
+       1. VARIABEL TEMA (GELAP = BAWAAN / SEPERTI index.html)
    ------------------------------------------------------------ */
 :root {
     color-scheme: dark;
